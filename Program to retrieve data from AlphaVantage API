@@ -1,0 +1,161 @@
+''' Library imports '''
+
+import numpy as np
+import pandas as pd
+
+''' Install Alpha Vantage '''
+
+!pip install alpha_vantage
+
+# or
+# import alpha_vantage as av
+
+''' Alpha Vantage API imports '''
+from alpha_vantage.alphaintelligence import AlphaIntelligence
+from alpha_vantage.alphavantage import AlphaVantage
+from alpha_vantage.commodities import Commodities
+from alpha_vantage.cryptocurrencies import CryptoCurrencies
+from alpha_vantage.econindicators import EconIndicators
+from alpha_vantage.foreignexchange import ForeignExchange
+from alpha_vantage.fundamentaldata import FundamentalData
+from alpha_vantage.options import Options
+from alpha_vantage.techindicators import TechIndicators
+from alpha_vantage.timeseries import TimeSeries
+
+# key for [blank]
+key = [blank]
+
+''' Creating variables for the different Alpha Vantage APIs '''
+ai = AlphaIntelligence(key=key)
+av = AlphaVantage(key=key)
+co = Commodities(key=key)
+cc = CryptoCurrencies(key=key)
+ei = EconIndicators(key=key)
+fx = ForeignExchange(key=key)
+fd = FundamentalData(key=key)
+op = Options(key=key)
+ti = TechIndicators(key=key)
+ts = TimeSeries(key=key)
+
+def manual_price_history(ticker):
+# get json object with the daily data and another with the
+call's metadata
+data,meta_data = ts.get_daily(ticker)
+# convert retrieved dataframe to appropriate format
+df = pd.DataFrame(data).T
+df.index = pd.to_datetime(df.index)
+# df.columns=['Open','High','Low','Close','Volume']
+df = df.iloc[:,3]
+df.name = 'Close'
+return df,meta_data
+
+def manual_real_gdp_history():
+# get json object with the quarterly data and another with the
+call's metadata
+data,meta_data = ei.get_real_gdp('quarterly')
+# convert retrieved dataframe to appropriate format
+df = data.iloc[:,1]
+df.name = 'Real GDP'
+df.index = pd.to_datetime(data.date)
+return df,meta_data
+
+def manual_unemployment_history():
+# get json object with the monthly data and another with the
+call's metadata
+data,meta_data = ei.get_unemployment()
+# convert retrieved dataframe to appropriate format
+df = data.iloc[:,1]
+
+33
+
+df.name = 'Unemployment'
+df.index = pd.to_datetime(data.date)
+return df,meta_data
+
+def manual_inflation_history():
+# get json object with the annual data and another with the
+call's metadata
+data,meta_data = ei.get_inflation()
+# convert retrieved dataframe to appropriate format
+df = data.iloc[:,1]
+df.name = 'Inflation'
+df.index = pd.to_datetime(data.date)
+return df,meta_data
+
+def manual_2_year_history():
+# get json object with the daily data and another with the
+call's metadata
+data,meta_data = ei.get_treasury_yield(interval='daily',
+maturity='2year')
+# convert retrieved dataframe to appropriate format
+df = data.iloc[:,1]
+df.name = '2 Year'
+df.index = pd.to_datetime(data.date)
+# if the parameter 'save_original' is set to true, save the
+original Alpha Vantage DataFrame
+# if self.save_original:
+# self.originals.update({meta_data:data})
+return df,meta_data
+
+def manual_10_year_history():
+
+34
+# get json object with the daily data and another with the
+call's metadata
+data,meta_data = ei.get_treasury_yield(interval='daily',
+maturity='10year')
+# convert retrieved dataframe to appropriate format
+df = data.iloc[:,1]
+df.name = '10 Year'
+df.index = pd.to_datetime(data.date)
+# if the parameter 'save_original' is set to true, save the
+original Alpha Vantage DataFrame
+# if self.save_original:
+# self.originals.update({meta_data:data})
+return df,meta_data
+
+def manual_30_year_history():
+# get json object with the daily data and another with the
+call's metadata
+data,meta_data = ei.get_treasury_yield(interval='daily',
+maturity='30year')
+# convert retrieved dataframe to appropriate format
+df = data.iloc[:,1]
+df.name = '30 Year'
+df.index = pd.to_datetime(data.date)
+# if the parameter 'save_original' is set to true, save the
+original Alpha Vantage DataFrame
+# if self.save_original:
+# self.originals.update({meta_data:data})
+return df,meta_data
+
+def manual_sma_history(ticker):
+# get json object with the data and another with the call's
+metadata
+data,meta_data = ti.get_sma(ticker)
+
+35
+
+# convert retrieved dataframe to appropriate format
+df = pd.DataFrame(data).T
+df.index = pd.to_datetime(df.index)
+return df,meta_data
+
+def manual_ema_history(ticker):
+# get json object with the data and another with the call's
+metadata
+data,meta_data = ti.get_ema(ticker)
+# convert retrieved dataframe to appropriate format
+df = pd.DataFrame(data).T
+df.index = pd.to_datetime(df.index)
+return df,meta_data
+
+price_data, _ = manual_price_history('SPY')
+real_gdp_data, _ = manual_real_gdp_history()
+unemployment_data, _ = manual_unemployment_history()
+inflation_data, _ = manual_inflation_history()
+two_year_data, _ = manual_2_year_history()
+ten_year_data, _ = manual_10_year_history()
+thirty_year_data, _ = manual_30_year_history()
+sma_data, _ = manual_sma_history('SPY')
+ema_data, _ = manual_ema_history('SPY')
